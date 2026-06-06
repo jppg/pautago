@@ -1,5 +1,5 @@
 [build]
-command = "uv run main.py"
+command = "python3 main.py"
 publish = "."
 
 [[redirects]]
