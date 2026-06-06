@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuitarLyrics</title>
+
+<style>
+:root{
+    --bg:#0f172a;
+    --panel:#1e293b;
+    --panel2:#334155;
+    --accent:#22c55e;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(15,23,42,.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #334155;
+}
+
+.top-bar{
+    padding:16px;
+}
+
+.search-box{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:var(--panel);
+    color:white;
+    font-size:18px;
+}
+
+.search-box:focus{
+    outline:2px solid var(--accent);
+}
+
+.song-selector{
+    margin-top:12px;
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:none;
+    background:var(--panel);
+    color:white;
+    font-size:16px;
+}
+
+.chords-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:14px 16px;
+    background:var(--panel);
+}
+
+.chord{
+    background:var(--accent);
+    color:black;
+    font-weight:bold;
+    padding:8px 14px;
+    border-radius:999px;
+}
+
+.song-container{
+    max-width:1000px;
+    margin:auto;
+    padding:25px;
+}
+
+.song-title{
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.song-content{
+    white-space:pre;
+    line-height:1.8;
+    font-size:22px;
+    overflow-x:auto;
+    font-family:Consolas, monospace;
+}
+
+.scroll-btn{
+    position:fixed;
+    right:20px;
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:50%;
+    font-size:32px;
+    font-weight:bold;
+    cursor:pointer;
+    background:var(--accent);
+    color:black;
+    box-shadow:0 6px 20px rgba(0,0,0,.4);
+    z-index:999;
+}
+
+.scroll-up{
+    top:45%;
+}
+
+.scroll-down{
+    top:58%;
+}
+
+.scroll-btn:hover{
+    transform:scale(1.05);
+}
+
+@media(max-width:768px){
+
+    .song-content{
+        font-size:18px;
+    }
+
+    .scroll-btn{
+        width:80px;
+        height:80px;
+        font-size:36px;
+        right:12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+
+    <div class="top-bar">
+
+        <input
+            id="search"
+            class="search-box"
+            placeholder="Pesquisar música..."
+        >
+
+        <select id="songSelector" class="song-selector"></select>
+
+    </div>
+
+    <div id="chordsBar" class="chords-bar"></div>
+
+</header>
+
+<button class="scroll-btn scroll-up" id="btnUp">▲</button>
+<button class="scroll-btn scroll-down" id="btnDown">▼</button>
+
+<div class="song-container">
+
+    <h1 class="song-title" id="songTitle"></h1>
+
+    <div class="song-content" id="songContent"></div>
+
+</div>
+
+<script>
+
+const songs = [
+{
+    title:"Wonderwall",
+    chords:["Em7","G","Dsus4","A7sus4"],
+    lyrics:`
+Em7             G
+Today is gonna be the day
+
+Dsus4           A7sus4
+That they're gonna throw it back to you
+
+Em7             G
+By now you should've somehow
+
+Dsus4            A7sus4
+Realized what you gotta do
+
+
+Em7             G
+I don't believe that anybody
+
+Dsus4                 A7sus4
+Feels the way I do about you now
+`
+},
+{
+    title:"Knockin' on Heaven's Door",
+    chords:["G","D","Am7"],
+    lyrics:`
+G                D
+Mama take this badge from me
+
+Am7
+I can't use it anymore
+
+G                D
+It's getting dark
+
+Am7
+Too dark to see
+`
+}
+];
+
+const search = document.getElementById("search");
+const selector = document.getElementById("songSelector");
+const title = document.getElementById("songTitle");
+const content = document.getElementById("songContent");
+const chordsBar = document.getElementById("chordsBar");
+
+function loadSongs(list){
+
+    selector.innerHTML = "";
+
+    list.forEach((song,index)=>{
+        const option = document.createElement("option");
+        option.value=index;
+        option.textContent=song.title;
+        selector.appendChild(option);
+    });
+
+    if(list.length){
+        displaySong(list[0]);
+    }
+}
+
+function displaySong(song){
+
+    title.textContent = song.title;
+
+    content.textContent = song.lyrics;
+
+    chordsBar.innerHTML = "";
+
+    song.chords.forEach(chord=>{
+        const div=document.createElement("div");
+        div.className="chord";
+        div.textContent=chord;
+        chordsBar.appendChild(div);
+    });
+}
+
+selector.addEventListener("change",()=>{
+
+    const filtered = getFilteredSongs();
+
+    displaySong(filtered[selector.value]);
+
+});
+
+function getFilteredSongs(){
+
+    const term = search.value.toLowerCase();
+
+    return songs.filter(song =>
+        song.title.toLowerCase().includes(term)
+    );
+}
+
+search.addEventListener("input",()=>{
+
+    const filtered = getFilteredSongs();
+
+    loadSongs(filtered);
+
+});
+
+loadSongs(songs);
+
+/* SISTEMA DE NAVEGAÇÃO RÁPIDA */
+
+let scrollInterval = null;
+
+function startScroll(direction){
+
+    stopScroll();
+
+    scrollInterval = setInterval(()=>{
+        window.scrollBy({
+            top:direction,
+            behavior:"auto"
+        });
+    },20);
+}
+
+function stopScroll(){
+    clearInterval(scrollInterval);
+}
+
+const btnUp=document.getElementById("btnUp");
+const btnDown=document.getElementById("btnDown");
+
+btnUp.addEventListener("mousedown",()=>startScroll(-8));
+btnDown.addEventListener("mousedown",()=>startScroll(8));
+
+btnUp.addEventListener("mouseup",stopScroll);
+btnDown.addEventListener("mouseup",stopScroll);
+
+btnUp.addEventListener("mouseleave",stopScroll);
+btnDown.addEventListener("mouseleave",stopScroll);
+
+btnUp.addEventListener("touchstart",()=>startScroll(-8));
+btnDown.addEventListener("touchstart",()=>startScroll(8));
+
+btnUp.addEventListener("touchend",stopScroll);
+btnDown.addEventListener("touchend",stopScroll);
+
+</script>
+
+</body>
+</html>

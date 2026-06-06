@@ -1,0 +1,75 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel2: #334155;
+  --accent: #22c55e;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", "Arial", sans-serif;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.music-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.music-container h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.music-container .artist {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.unique-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 8px;
+  margin-bottom: 32px;
+  border: 1px solid var(--border);
+}
+
+.chord {
+  display: inline-block;
+  background: var(--accent);
+  color: black;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.song-content {
+  white-space: pre;
+  font-family: "Consolas", "Menlo", "Courier New", monospace;
+  line-height: 1.8;
+  font-size: 18px;
+  overflow-x: auto;
+}
+
+.chord-inline {
+  color: var(--accent);
+  font-weight: 700;
+}

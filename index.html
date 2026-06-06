@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Lyrics - Pautas de Guitarra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">🎸 Guitar Lyrics</div>
+      <input 
+        type="text" 
+        id="searchBox" 
+        class="search-box" 
+        placeholder="Pesquisar música..."
+        autocomplete="off"
+      >
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+    
+    <div class="header-controls">
+      <div class="slider-container">
+        <label for="scrollSlider">Deslocamento por clique:</label>
+        <input 
+          type="range" 
+          id="scrollSlider" 
+          class="slider" 
+          min="1" 
+          max="10" 
+          value="3"
+        >
+        <span id="sliderValue" class="slider-value">3 linhas</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="sidebar sidebar-left">
+      <!-- Left sidebar (can be used for future features) -->
+    </div>
+
+    <div class="content-area">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+          <h2>🎸 Bem-vindo ao Guitar Lyrics</h2>
+          <p>Seleciona uma música na pesquisa para começar</p>
+          <p class="welcome-tips">
+            💡 Usa os botões ↑/↓ para navegar pela letra<br>
+            💡 Ajusta o slider para controlar o deslocamento<br>
+            💡 A zona superior mostra os acordes necessários
+          </p>
+        </div>
+      </div>
+
+      <div class="music-view" id="musicView" style="display: none;">
+        <div class="chords-bar" id="chordsBar">
+          <!-- Unique chords will be inserted here -->
+        </div>
+
+        <div class="lyrics-container" id="lyricsContainer">
+          <!-- Music content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar sidebar-right">
+      <button id="btnUp" class="nav-button nav-button-up" title="Subir">↑</button>
+      <button id="btnDown" class="nav-button nav-button-down" title="Descer">↓</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
